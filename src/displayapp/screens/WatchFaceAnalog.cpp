@@ -166,7 +166,7 @@ WatchFaceAnalog::WatchFaceAnalog(Controllers::DateTime& dateTimeController,
 }
 
 bool WatchFaceAnalog::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
-  if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
+  if ((event == Pinetime::Applications::TouchEvents::Tap)) {
     settingsController.SetWatchFace(Pinetime::Applications::WatchFace::Digital);
     settingsController.SaveSettings();
     displayApp.StartApp(Pinetime::Applications::Apps::Clock, DisplayApp::FullRefreshDirections::None);
