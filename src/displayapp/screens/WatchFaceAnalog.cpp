@@ -2,6 +2,7 @@
 #include <cmath>
 #include <limits>
 #include <lvgl/lvgl.h>
+#include "displayapp/apps/Apps.h"
 #include "displayapp/screens/BatteryIcon.h"
 #include "displayapp/screens/BleIcon.h"
 #include "displayapp/screens/Symbols.h"
@@ -160,6 +161,15 @@ WatchFaceAnalog::WatchFaceAnalog(Controllers::DateTime& dateTimeController,
   taskRefresh = lv_task_create(RefreshTaskCallback, LV_DISP_DEF_REFR_PERIOD, LV_TASK_PRIO_MID, this);
 
   Refresh();
+}
+
+bool WatchFaceAnalog::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
+  if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
+    settingsController.SetWatchFace(Pinetime::Applications::WatchFace::Digital);
+    settingsController.SaveSettings();
+    return true;
+  }
+  return false;
 }
 
 WatchFaceAnalog::~WatchFaceAnalog() {

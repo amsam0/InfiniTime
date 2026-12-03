@@ -33,6 +33,8 @@ namespace Pinetime {
 
         ~WatchFaceAnalog() override;
 
+        bool OnTouchEvent(TouchEvents event) override;
+
         void Refresh() override;
 
       private:
