@@ -101,7 +101,7 @@ bool WatchFaceDigital::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
   if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
     settingsController.SetWatchFace(Pinetime::Applications::WatchFace::Analog);
     settingsController.SaveSettings();
-    displayApp.Start(Pinetime::Applications::Apps::Clock, DisplayApp::FullRefreshDirections::None);
+    displayApp.LoadScreen(Pinetime::Applications::Apps::Clock, DisplayApp::FullRefreshDirections::None);
     //darkMode = !darkMode;
     //SetColors();
     return true;
