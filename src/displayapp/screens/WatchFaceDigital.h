@@ -36,7 +36,8 @@ namespace Pinetime {
                          Controllers::Settings& settingsController,
                          Controllers::HeartRateController& heartRateController,
                          Controllers::MotionController& motionController,
-                         Controllers::SimpleWeatherService& weather);
+                         Controllers::SimpleWeatherService& weather,
+                         Pinetime::Applications::DisplayApp& displayApp);
         ~WatchFaceDigital() override;
 
         bool OnTouchEvent(TouchEvents event) override;
@@ -75,6 +76,7 @@ namespace Pinetime {
         Controllers::HeartRateController& heartRateController;
         Controllers::MotionController& motionController;
         Controllers::SimpleWeatherService& weatherService;
+        Pinetime::Applications::DisplayApp& displayApp;
 
         lv_task_t* taskRefresh;
         Widgets::StatusIcons statusIcons;
@@ -95,7 +97,8 @@ namespace Pinetime {
                                              controllers.settingsController,
                                              controllers.heartRateController,
                                              controllers.motionController,
-                                             *controllers.weatherController);
+                                             *controllers.weatherController,
+                                             *controllers.displayApp);
       };
 
       static bool IsAvailable(Pinetime::Controllers::FS& /*filesystem*/) {

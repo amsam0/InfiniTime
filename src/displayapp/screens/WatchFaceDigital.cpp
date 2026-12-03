@@ -25,7 +25,8 @@ WatchFaceDigital::WatchFaceDigital(Controllers::DateTime& dateTimeController,
                                    Controllers::Settings& settingsController,
                                    Controllers::HeartRateController& heartRateController,
                                    Controllers::MotionController& motionController,
-                                   Controllers::SimpleWeatherService& weatherService)
+                                   Controllers::SimpleWeatherService& weatherService,
+                                   Pinetime::Applications::DisplayApp& displayApp)
   : currentDateTime {{}},
     dateTimeController {dateTimeController},
     notificationManager {notificationManager},
@@ -33,6 +34,7 @@ WatchFaceDigital::WatchFaceDigital(Controllers::DateTime& dateTimeController,
     heartRateController {heartRateController},
     motionController {motionController},
     weatherService {weatherService},
+    displayApp {displayApp},
     statusIcons(batteryController, bleController, alarmController) {
 
   statusIcons.Create();
@@ -99,6 +101,7 @@ bool WatchFaceDigital::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
   if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
     settingsController.SetWatchFace(Pinetime::Applications::WatchFace::Analog);
     settingsController.SaveSettings();
+    displayApp.Start(Pinetime::Applications::Apps::Clock, DisplayApp::FullRefreshDirections::None);
     //darkMode = !darkMode;
     //SetColors();
     return true;

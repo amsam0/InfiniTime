@@ -29,7 +29,8 @@ namespace Pinetime {
                         const Controllers::Battery& batteryController,
                         const Controllers::Ble& bleController,
                         Controllers::NotificationManager& notificationManager,
-                        Controllers::Settings& settingsController);
+                        Controllers::Settings& settingsController,
+                        Pinetime::Applications::DisplayApp& displayApp);
 
         ~WatchFaceAnalog() override;
 
@@ -82,6 +83,7 @@ namespace Pinetime {
         const Controllers::Ble& bleController;
         Controllers::NotificationManager& notificationManager;
         Controllers::Settings& settingsController;
+        Pinetime::Applications::DisplayApp& displayApp;
 
         void UpdateClock();
         void SetBatteryIcon();
@@ -100,7 +102,8 @@ namespace Pinetime {
                                             controllers.batteryController,
                                             controllers.bleController,
                                             controllers.notificationManager,
-                                            controllers.settingsController);
+                                            controllers.settingsController,
+                                            *controllers.displayApp);
       };
 
       static bool IsAvailable(Pinetime::Controllers::FS& /*filesystem*/) {

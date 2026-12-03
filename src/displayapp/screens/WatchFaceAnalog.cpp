@@ -49,14 +49,16 @@ WatchFaceAnalog::WatchFaceAnalog(Controllers::DateTime& dateTimeController,
                                  const Controllers::Battery& batteryController,
                                  const Controllers::Ble& bleController,
                                  Controllers::NotificationManager& notificationManager,
-                                 Controllers::Settings& settingsController)
+                                 Controllers::Settings& settingsController,
+                                 Pinetime::Applications::DisplayApp& displayApp)
   : currentDateTime {{}},
     batteryIcon(true),
     dateTimeController {dateTimeController},
     batteryController {batteryController},
     bleController {bleController},
     notificationManager {notificationManager},
-    settingsController {settingsController} {
+    settingsController {settingsController},
+    displayApp {displayApp} {
 
   sHour = 99;
   sMinute = 99;
@@ -167,6 +169,7 @@ bool WatchFaceAnalog::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
   if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
     settingsController.SetWatchFace(Pinetime::Applications::WatchFace::Digital);
     settingsController.SaveSettings();
+    displayApp.Start(Pinetime::Applications::Apps::Clock, DisplayApp::FullRefreshDirections::None);
     return true;
   }
   return false;
