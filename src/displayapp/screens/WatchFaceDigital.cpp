@@ -97,8 +97,8 @@ WatchFaceDigital::~WatchFaceDigital() {
 
 bool WatchFaceDigital::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
   if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
-    settings.SetWatchFace(WatchFace::Analog);
-    settings.SaveSettings();
+    settingsController.SetWatchFace(WatchFace::Analog);
+    settingsController.SaveSettings();
     //darkMode = !darkMode;
     //SetColors();
     return true;
