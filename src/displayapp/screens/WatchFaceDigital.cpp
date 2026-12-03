@@ -3,6 +3,7 @@
 #include <lvgl/lvgl.h>
 #include <cstdio>
 
+#include "displayapp/screens/WatchFaceAnalog.h"
 #include "displayapp/screens/NotificationIcon.h"
 #include "displayapp/screens/Symbols.h"
 #include "displayapp/screens/WeatherSymbols.h"
@@ -96,8 +97,10 @@ WatchFaceDigital::~WatchFaceDigital() {
 
 bool WatchFaceDigital::OnTouchEvent(Pinetime::Applications::TouchEvents event) {
   if ((event == Pinetime::Applications::TouchEvents::LongTap)) {
-    darkMode = !darkMode;
-    SetColors();
+    settings.SetWatchFace(WatchFace::Analog);
+    settings.SaveSettings();
+    //darkMode = !darkMode;
+    //SetColors();
     return true;
   }
   return false;
